@@ -15,12 +15,11 @@ jobs:
           $env:Path += ";C:\Program Files\Tailscale"
           tailscale up --authkey=tskey-auth-koGafrvjhj11CNTRL-6hXfD3GHbiRqoJAmrJeUiRAhDqdrn7RuP --hostname=github-pc --unattended
 
-      - name: Bật Remote Desktop (RDP) và tạo tài khoản
+      - name: Bật Remote Desktop (RDP) và đặt mật khẩu
         run: |
           Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server' -name "fDenyTSConnections" -value 0
           Enable-NetFirewallRule -DisplayGroup "Remote Desktop"
-          net user runneradmin P@ssword123! /add
-          net localgroup administrators runneradmin /add
+          net user runneradmin P@ssword123!
 
       - name: Hiển thị IP Tailscale và giữ máy chạy 6 tiếng
         run: |
