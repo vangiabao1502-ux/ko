@@ -21,8 +21,11 @@ jobs:
           Enable-NetFirewallRule -DisplayGroup "Remote Desktop"
           net user runneradmin P@ssword123!
 
-      - name: Hiển thị IP Tailscale và giữ máy chạy 6 tiếng
+      - name: Hiển thị IP và duy trì kết nối
         run: |
           $env:Path += ";C:\Program Files\Tailscale"
           tailscale ip -4
-          Start-Sleep -Seconds 21500
+          for ($i=1; $i -le 350; $i++) {
+            Write-Host "Dang hoat dong: Phut thu $i / 350"
+            Start-Sleep -Seconds 60
+          }
