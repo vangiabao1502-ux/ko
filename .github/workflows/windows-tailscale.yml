@@ -13,7 +13,7 @@ jobs:
         run: |
           choco install tailscale -y
           $env:Path += ";C:\Program Files\Tailscale"
-          tailscale up --authkey=DAN_MA_TAILSCALE_VAO_DAY --hostname=github-pc --unattended
+          tailscale up --authkey=tskey-auth-koGafrvjhj11CNTRL-6hXfD3GHbiRqoJAmrJeUiRAhDqdrn7RuP --hostname=github-pc --unattended
 
       - name: Bật Remote Desktop (RDP) và tạo tài khoản
         run: |
